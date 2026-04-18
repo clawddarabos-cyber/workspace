@@ -30,7 +30,7 @@ targets:
       - path: Shared
       - path: iPhoneApp
     settings:
-      PRODUCT_BUNDLE_IDENTIFIER: com.example.thrillanalytics
+      PRODUCT_BUNDLE_IDENTIFIER: com.johndarabos.thrillanalytics
       PRODUCT_NAME: Thrill Analytics
       TARGETED_DEVICE_FAMILY: 1,2
       SUPPORTS_MACCATALYST: NO
@@ -50,7 +50,7 @@ targets:
     sources:
       - path: WatchApp
     settings:
-      PRODUCT_BUNDLE_IDENTIFIER: com.example.thrillanalytics.watchkitapp
+      PRODUCT_BUNDLE_IDENTIFIER: com.johndarabos.thrillanalytics.watchkitapp
       PRODUCT_NAME: Thrill Analytics
     info:
       path: WatchApp/Info.plist
@@ -67,7 +67,7 @@ targets:
       - path: Shared
       - path: WatchExtension
     settings:
-      PRODUCT_BUNDLE_IDENTIFIER: com.example.thrillanalytics.watchkitapp.extension
+      PRODUCT_BUNDLE_IDENTIFIER: com.johndarabos.thrillanalytics.watchkitapp.extension
       PRODUCT_NAME: Thrill Analytics Watch Extension
       APPLICATION_EXTENSION_API_ONLY: YES
     info:

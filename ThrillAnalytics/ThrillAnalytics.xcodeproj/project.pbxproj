@@ -386,7 +386,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.thrillanalytics.watchkitapp.extension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.johndarabos.thrillanalytics.watchkitapp.extension;
 				PRODUCT_NAME = "Thrill Analytics Watch Extension";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -471,7 +471,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.thrillanalytics;
+				PRODUCT_BUNDLE_IDENTIFIER = com.johndarabos.thrillanalytics;
 				PRODUCT_NAME = "Thrill Analytics";
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -483,7 +483,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				INFOPLIST_FILE = WatchApp/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.thrillanalytics.watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.johndarabos.thrillanalytics.watchkitapp;
 				PRODUCT_NAME = "Thrill Analytics";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -501,7 +501,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.thrillanalytics;
+				PRODUCT_BUNDLE_IDENTIFIER = com.johndarabos.thrillanalytics;
 				PRODUCT_NAME = "Thrill Analytics";
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -513,7 +513,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				INFOPLIST_FILE = WatchApp/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.thrillanalytics.watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.johndarabos.thrillanalytics.watchkitapp;
 				PRODUCT_NAME = "Thrill Analytics";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
@@ -532,7 +532,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.thrillanalytics.watchkitapp.extension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.johndarabos.thrillanalytics.watchkitapp.extension;
 				PRODUCT_NAME = "Thrill Analytics Watch Extension";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
