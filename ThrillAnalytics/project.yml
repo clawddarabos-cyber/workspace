@@ -1,0 +1,82 @@
+name: ThrillAnalytics
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: 18.0
+    watchOS: 11.0
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+    DEVELOPMENT_TEAM: ""
+
+schemes:
+  ThrillAnalytics:
+    build:
+      targets:
+        ThrillAnalyticsiOS: all
+        ThrillAnalyticsWatchApp: all
+        ThrillAnalyticsWatchExtension: all
+
+
+targets:
+  ThrillAnalyticsiOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: iPhoneApp
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.thrillanalytics
+      PRODUCT_NAME: Thrill Analytics
+      TARGETED_DEVICE_FAMILY: 1,2
+      SUPPORTS_MACCATALYST: NO
+    info:
+      path: iPhoneApp/Info.plist
+      properties:
+        CFBundleDisplayName: Thrill Analytics
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        NSLocationWhenInUseUsageDescription: Thrill Analytics uses your location to record route, speed, and elevation during a ride.
+    dependencies:
+      - target: ThrillAnalyticsWatchApp
+
+  ThrillAnalyticsWatchApp:
+    type: application.watchapp2
+    platform: watchOS
+    sources:
+      - path: WatchApp
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.thrillanalytics.watchkitapp
+      PRODUCT_NAME: Thrill Analytics
+    info:
+      path: WatchApp/Info.plist
+      properties:
+        WKWatchKitApp: true
+        CFBundleDisplayName: Thrill Analytics
+    dependencies:
+      - target: ThrillAnalyticsWatchExtension
+
+  ThrillAnalyticsWatchExtension:
+    type: watchkit2-extension
+    platform: watchOS
+    sources:
+      - path: Shared
+      - path: WatchExtension
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.thrillanalytics.watchkitapp.extension
+      PRODUCT_NAME: Thrill Analytics Watch Extension
+      APPLICATION_EXTENSION_API_ONLY: YES
+    info:
+      path: WatchExtension/Info.plist
+      properties:
+        CFBundleDisplayName: Thrill Analytics
+        NSLocationWhenInUseUsageDescription: Thrill Analytics uses your location to record route, speed, and elevation during a ride.
+        NSMotionUsageDescription: Thrill Analytics uses motion sensors to estimate acceleration during a ride.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.watchkit
+          NSExtensionAttributes:
+            WKAppBundleIdentifier: com.example.thrillanalytics.watchkitapp

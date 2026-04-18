@@ -1,0 +1,549 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02CC7DB5146F0A465C2199EA /* WatchContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9164B4A2096A2C926917DA20 /* WatchContentView.swift */; };
+		1F4A04D8C1776BDE950F19B4 /* RecordingSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60925EA52B6BFF3C35A35CAD /* RecordingSessionStore.swift */; };
+		363C60BA3780057ABF8FA520 /* ThrillAnalyticsWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC2E0A8447152E8C9CA7AF5 /* ThrillAnalyticsWatchApp.swift */; };
+		37B6604D353B7ABFB0AF97A5 /* ThrillAnalyticsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C47F322C8BD9CDDA07D7122 /* ThrillAnalyticsApp.swift */; };
+		49FDEB2316D3D7FAD303EAA5 /* ThrillAnalyticsWatchApp.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = E3149B56A711AB047CA0E273 /* ThrillAnalyticsWatchApp.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		51D27CC4B801D1400A59D159 /* MetricFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE3652DA9D6C7825EC8FBCBA /* MetricFormatting.swift */; };
+		837680A2D01400D3C81904F2 /* TelemetryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E23881C80DF3252CE27C39A7 /* TelemetryModels.swift */; };
+		8E5A11D71EF1A03D428EDD7D /* ThrillAnalyticsWatchExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FB0EC29ECC5420D66672FEBA /* ThrillAnalyticsWatchExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A19A5421D4DF9A84CEB2B29D /* MetricFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE3652DA9D6C7825EC8FBCBA /* MetricFormatting.swift */; };
+		B17A262D41772F16B6376B2C /* TelemetryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E23881C80DF3252CE27C39A7 /* TelemetryModels.swift */; };
+		D99FD74A8253FCFB09077B8D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2BF697EEE9F37046E93B59 /* ContentView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6F6499D1EE030DE610BECAE4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 626EEC04243F967DBDE12F37 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C63AD34D90C76D75E48490CB;
+			remoteInfo = ThrillAnalyticsWatchExtension;
+		};
+		8E1E3F53725D9711044B17B8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 626EEC04243F967DBDE12F37 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2AB51AF01D54707E67B16127;
+			remoteInfo = ThrillAnalyticsWatchApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6942B7C8103846422B196B15 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8E5A11D71EF1A03D428EDD7D /* ThrillAnalyticsWatchExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D7B133D585538F16EFA53D16 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				49FDEB2316D3D7FAD303EAA5 /* ThrillAnalyticsWatchApp.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		4C47F322C8BD9CDDA07D7122 /* ThrillAnalyticsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThrillAnalyticsApp.swift; sourceTree = "<group>"; };
+		60925EA52B6BFF3C35A35CAD /* RecordingSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingSessionStore.swift; sourceTree = "<group>"; };
+		88FBB4020A27A8088C4EB8FF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8AC2E0A8447152E8C9CA7AF5 /* ThrillAnalyticsWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThrillAnalyticsWatchApp.swift; sourceTree = "<group>"; };
+		9164B4A2096A2C926917DA20 /* WatchContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchContentView.swift; sourceTree = "<group>"; };
+		99C049E5EADD64154BEB5C33 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		9DD79A0405276EDA2B8C6E0E /* ThrillAnalyticsiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ThrillAnalyticsiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AE3652DA9D6C7825EC8FBCBA /* MetricFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricFormatting.swift; sourceTree = "<group>"; };
+		BA2BF697EEE9F37046E93B59 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		E23881C80DF3252CE27C39A7 /* TelemetryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryModels.swift; sourceTree = "<group>"; };
+		E3149B56A711AB047CA0E273 /* ThrillAnalyticsWatchApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ThrillAnalyticsWatchApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F4973C7D06CA44B152BE9B8F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		FB0EC29ECC5420D66672FEBA /* ThrillAnalyticsWatchExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ThrillAnalyticsWatchExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		098C1C5279CE6724A7E8F2C4 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				AE3652DA9D6C7825EC8FBCBA /* MetricFormatting.swift */,
+				E23881C80DF3252CE27C39A7 /* TelemetryModels.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		104560FBBF66FBF341A70134 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9DD79A0405276EDA2B8C6E0E /* ThrillAnalyticsiOS.app */,
+				E3149B56A711AB047CA0E273 /* ThrillAnalyticsWatchApp.app */,
+				FB0EC29ECC5420D66672FEBA /* ThrillAnalyticsWatchExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1F5088A6708F0AF91A36C2F5 /* WatchApp */ = {
+			isa = PBXGroup;
+			children = (
+				F4973C7D06CA44B152BE9B8F /* Info.plist */,
+			);
+			path = WatchApp;
+			sourceTree = "<group>";
+		};
+		30DA0A5923BA5599428EBE6D /* iPhoneApp */ = {
+			isa = PBXGroup;
+			children = (
+				BA2BF697EEE9F37046E93B59 /* ContentView.swift */,
+				99C049E5EADD64154BEB5C33 /* Info.plist */,
+				4C47F322C8BD9CDDA07D7122 /* ThrillAnalyticsApp.swift */,
+			);
+			path = iPhoneApp;
+			sourceTree = "<group>";
+		};
+		5F32A371D2EA14679A212A8E /* WatchExtension */ = {
+			isa = PBXGroup;
+			children = (
+				88FBB4020A27A8088C4EB8FF /* Info.plist */,
+				60925EA52B6BFF3C35A35CAD /* RecordingSessionStore.swift */,
+				8AC2E0A8447152E8C9CA7AF5 /* ThrillAnalyticsWatchApp.swift */,
+				9164B4A2096A2C926917DA20 /* WatchContentView.swift */,
+			);
+			path = WatchExtension;
+			sourceTree = "<group>";
+		};
+		C3D06F5098EB3BEE6FC03AAF = {
+			isa = PBXGroup;
+			children = (
+				30DA0A5923BA5599428EBE6D /* iPhoneApp */,
+				098C1C5279CE6724A7E8F2C4 /* Shared */,
+				1F5088A6708F0AF91A36C2F5 /* WatchApp */,
+				5F32A371D2EA14679A212A8E /* WatchExtension */,
+				104560FBBF66FBF341A70134 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2AB51AF01D54707E67B16127 /* ThrillAnalyticsWatchApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3789E096207BD5E241D8411E /* Build configuration list for PBXNativeTarget "ThrillAnalyticsWatchApp" */;
+			buildPhases = (
+				6942B7C8103846422B196B15 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				33F5541D6311BEC467DA0B45 /* PBXTargetDependency */,
+			);
+			name = ThrillAnalyticsWatchApp;
+			packageProductDependencies = (
+			);
+			productName = ThrillAnalyticsWatchApp;
+			productReference = E3149B56A711AB047CA0E273 /* ThrillAnalyticsWatchApp.app */;
+			productType = "com.apple.product-type.application.watchapp2";
+		};
+		5D9E043ED0AA4A5723C91E02 /* ThrillAnalyticsiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 192ED8612DBB9E09B4D0CF6A /* Build configuration list for PBXNativeTarget "ThrillAnalyticsiOS" */;
+			buildPhases = (
+				AF9188C1D2D4428EEAFC61AC /* Sources */,
+				D7B133D585538F16EFA53D16 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				468D41F8562AC8EC098FF7E7 /* PBXTargetDependency */,
+			);
+			name = ThrillAnalyticsiOS;
+			packageProductDependencies = (
+			);
+			productName = ThrillAnalyticsiOS;
+			productReference = 9DD79A0405276EDA2B8C6E0E /* ThrillAnalyticsiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C63AD34D90C76D75E48490CB /* ThrillAnalyticsWatchExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E9EAA0D86442E89A44E848DB /* Build configuration list for PBXNativeTarget "ThrillAnalyticsWatchExtension" */;
+			buildPhases = (
+				0271A8BB782B7B9D0A616FC9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ThrillAnalyticsWatchExtension;
+			packageProductDependencies = (
+			);
+			productName = ThrillAnalyticsWatchExtension;
+			productReference = FB0EC29ECC5420D66672FEBA /* ThrillAnalyticsWatchExtension.appex */;
+			productType = "com.apple.product-type.watchkit2-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		626EEC04243F967DBDE12F37 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2AB51AF01D54707E67B16127 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					5D9E043ED0AA4A5723C91E02 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					C63AD34D90C76D75E48490CB = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = B89DD349A930C0CF610D6320 /* Build configuration list for PBXProject "ThrillAnalytics" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C3D06F5098EB3BEE6FC03AAF;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 104560FBBF66FBF341A70134 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2AB51AF01D54707E67B16127 /* ThrillAnalyticsWatchApp */,
+				C63AD34D90C76D75E48490CB /* ThrillAnalyticsWatchExtension */,
+				5D9E043ED0AA4A5723C91E02 /* ThrillAnalyticsiOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0271A8BB782B7B9D0A616FC9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A19A5421D4DF9A84CEB2B29D /* MetricFormatting.swift in Sources */,
+				1F4A04D8C1776BDE950F19B4 /* RecordingSessionStore.swift in Sources */,
+				B17A262D41772F16B6376B2C /* TelemetryModels.swift in Sources */,
+				363C60BA3780057ABF8FA520 /* ThrillAnalyticsWatchApp.swift in Sources */,
+				02CC7DB5146F0A465C2199EA /* WatchContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AF9188C1D2D4428EEAFC61AC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D99FD74A8253FCFB09077B8D /* ContentView.swift in Sources */,
+				51D27CC4B801D1400A59D159 /* MetricFormatting.swift in Sources */,
+				837680A2D01400D3C81904F2 /* TelemetryModels.swift in Sources */,
+				37B6604D353B7ABFB0AF97A5 /* ThrillAnalyticsApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		33F5541D6311BEC467DA0B45 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C63AD34D90C76D75E48490CB /* ThrillAnalyticsWatchExtension */;
+			targetProxy = 6F6499D1EE030DE610BECAE4 /* PBXContainerItemProxy */;
+		};
+		468D41F8562AC8EC098FF7E7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2AB51AF01D54707E67B16127 /* ThrillAnalyticsWatchApp */;
+			targetProxy = 8E1E3F53725D9711044B17B8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		16FEA8CF59B382E67A579EB3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		21BA10B7A3D563F0171BE387 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_COMPLICATION_NAME = Complication;
+				INFOPLIST_FILE = WatchExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.thrillanalytics.watchkitapp.extension;
+				PRODUCT_NAME = "Thrill Analytics Watch Extension";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		2E951FAD6E52F0C68E691A3E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		55834828FEC596C3FDC3FAED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = iPhoneApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.thrillanalytics;
+				PRODUCT_NAME = "Thrill Analytics";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5E9C2FFE0A11936C8795BEF4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = WatchApp/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.thrillanalytics.watchkitapp;
+				PRODUCT_NAME = "Thrill Analytics";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		850CE9A56F2EA43D3840A8D4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = iPhoneApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.thrillanalytics;
+				PRODUCT_NAME = "Thrill Analytics";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A462DED4A4C052FFC9ECC14A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = WatchApp/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.thrillanalytics.watchkitapp;
+				PRODUCT_NAME = "Thrill Analytics";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		F8F37C11FC44FFF3C5ABF6B6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_COMPLICATION_NAME = Complication;
+				INFOPLIST_FILE = WatchExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.thrillanalytics.watchkitapp.extension;
+				PRODUCT_NAME = "Thrill Analytics Watch Extension";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		192ED8612DBB9E09B4D0CF6A /* Build configuration list for PBXNativeTarget "ThrillAnalyticsiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				55834828FEC596C3FDC3FAED /* Debug */,
+				850CE9A56F2EA43D3840A8D4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3789E096207BD5E241D8411E /* Build configuration list for PBXNativeTarget "ThrillAnalyticsWatchApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A462DED4A4C052FFC9ECC14A /* Debug */,
+				5E9C2FFE0A11936C8795BEF4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B89DD349A930C0CF610D6320 /* Build configuration list for PBXProject "ThrillAnalytics" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2E951FAD6E52F0C68E691A3E /* Debug */,
+				16FEA8CF59B382E67A579EB3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E9EAA0D86442E89A44E848DB /* Build configuration list for PBXNativeTarget "ThrillAnalyticsWatchExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F8F37C11FC44FFF3C5ABF6B6 /* Debug */,
+				21BA10B7A3D563F0171BE387 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 626EEC04243F967DBDE12F37 /* Project object */;
+}
