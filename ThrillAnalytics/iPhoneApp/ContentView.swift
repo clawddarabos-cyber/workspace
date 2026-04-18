@@ -1,29 +1,43 @@
 import SwiftUI
 
 struct ContentView: View {
-    private let session = RideSession.preview
+    @StateObject private var library = SessionLibrary()
 
     var body: some View {
         NavigationStack {
             List {
-                Section("Latest Session") {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(session.title)
-                            .font(.headline)
-                        Text("Duration: \(MetricFormatting.durationString(from: session.duration))")
-                        Text("Peak speed: \(MetricFormatting.speedString(from: session.peakSpeedMetersPerSecond))")
-                        Text("Peak acceleration: \(MetricFormatting.gForceString(from: session.peakEstimatedGs))")
+                if let statusText = library.statusText {
+                    Section {
+                        Text(statusText)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                     }
-                    .padding(.vertical, 4)
                 }
 
-                Section("Planned v1") {
-                    Text("Import recorded sessions from Apple Watch")
-                    Text("Display ride charts for speed, elevation, and estimated g-force")
-                    Text("Show a route map when GPS samples are available")
+                Section("Sessions") {
+                    ForEach(library.sessions) { session in
+                        NavigationLink {
+                            SessionDetailView(session: session)
+                        } label: {
+                            SessionListRow(session: session)
+                        }
+                    }
                 }
             }
             .navigationTitle("Thrill Analytics")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Refresh") {
+                        library.refresh()
+                    }
+                }
+            }
+        }
+        .task {
+            library.refresh()
+        }
+        .refreshable {
+            library.refresh()
         }
     }
 }

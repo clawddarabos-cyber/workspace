@@ -13,11 +13,17 @@
 		37B6604D353B7ABFB0AF97A5 /* ThrillAnalyticsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C47F322C8BD9CDDA07D7122 /* ThrillAnalyticsApp.swift */; };
 		49FDEB2316D3D7FAD303EAA5 /* ThrillAnalyticsWatchApp.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = E3149B56A711AB047CA0E273 /* ThrillAnalyticsWatchApp.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		51D27CC4B801D1400A59D159 /* MetricFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE3652DA9D6C7825EC8FBCBA /* MetricFormatting.swift */; };
+		5D255E8410E24DA7E3FA3920 /* SessionLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF9835AB88BFBCBC87B809ED /* SessionLibrary.swift */; };
+		673979A6B491B076C50066F5 /* RouteMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49C2EC0D8ADD905F7D05C9CF /* RouteMapView.swift */; };
 		837680A2D01400D3C81904F2 /* TelemetryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E23881C80DF3252CE27C39A7 /* TelemetryModels.swift */; };
 		8E5A11D71EF1A03D428EDD7D /* ThrillAnalyticsWatchExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FB0EC29ECC5420D66672FEBA /* ThrillAnalyticsWatchExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		912B03CF9F9AFF12F1BA7B6B /* RideSessionAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BD8A020DC82AF2D69AAEBAE /* RideSessionAnalytics.swift */; };
+		9D25E780A2E4D877D2844875 /* RideSessionAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BD8A020DC82AF2D69AAEBAE /* RideSessionAnalytics.swift */; };
 		A19A5421D4DF9A84CEB2B29D /* MetricFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE3652DA9D6C7825EC8FBCBA /* MetricFormatting.swift */; };
 		B17A262D41772F16B6376B2C /* TelemetryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E23881C80DF3252CE27C39A7 /* TelemetryModels.swift */; };
 		D99FD74A8253FCFB09077B8D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2BF697EEE9F37046E93B59 /* ContentView.swift */; };
+		E83DCFCF16054AF21528161B /* SessionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 697673374C5AEFEF53787EF8 /* SessionDetailView.swift */; };
+		F50D2BA18078CF3DE0CB55FB /* SessionListRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3FCBE18B38082E6376E24EF /* SessionListRow.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -63,17 +69,22 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		49C2EC0D8ADD905F7D05C9CF /* RouteMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteMapView.swift; sourceTree = "<group>"; };
+		4BD8A020DC82AF2D69AAEBAE /* RideSessionAnalytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideSessionAnalytics.swift; sourceTree = "<group>"; };
 		4C47F322C8BD9CDDA07D7122 /* ThrillAnalyticsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThrillAnalyticsApp.swift; sourceTree = "<group>"; };
 		60925EA52B6BFF3C35A35CAD /* RecordingSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingSessionStore.swift; sourceTree = "<group>"; };
+		697673374C5AEFEF53787EF8 /* SessionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionDetailView.swift; sourceTree = "<group>"; };
 		88FBB4020A27A8088C4EB8FF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8AC2E0A8447152E8C9CA7AF5 /* ThrillAnalyticsWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThrillAnalyticsWatchApp.swift; sourceTree = "<group>"; };
 		9164B4A2096A2C926917DA20 /* WatchContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchContentView.swift; sourceTree = "<group>"; };
 		99C049E5EADD64154BEB5C33 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		9DD79A0405276EDA2B8C6E0E /* ThrillAnalyticsiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ThrillAnalyticsiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AE3652DA9D6C7825EC8FBCBA /* MetricFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricFormatting.swift; sourceTree = "<group>"; };
+		AF9835AB88BFBCBC87B809ED /* SessionLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionLibrary.swift; sourceTree = "<group>"; };
 		BA2BF697EEE9F37046E93B59 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		E23881C80DF3252CE27C39A7 /* TelemetryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryModels.swift; sourceTree = "<group>"; };
 		E3149B56A711AB047CA0E273 /* ThrillAnalyticsWatchApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ThrillAnalyticsWatchApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E3FCBE18B38082E6376E24EF /* SessionListRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionListRow.swift; sourceTree = "<group>"; };
 		F4973C7D06CA44B152BE9B8F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		FB0EC29ECC5420D66672FEBA /* ThrillAnalyticsWatchExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ThrillAnalyticsWatchExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -83,6 +94,7 @@
 			isa = PBXGroup;
 			children = (
 				AE3652DA9D6C7825EC8FBCBA /* MetricFormatting.swift */,
+				4BD8A020DC82AF2D69AAEBAE /* RideSessionAnalytics.swift */,
 				E23881C80DF3252CE27C39A7 /* TelemetryModels.swift */,
 			);
 			path = Shared;
@@ -111,6 +123,10 @@
 			children = (
 				BA2BF697EEE9F37046E93B59 /* ContentView.swift */,
 				99C049E5EADD64154BEB5C33 /* Info.plist */,
+				49C2EC0D8ADD905F7D05C9CF /* RouteMapView.swift */,
+				697673374C5AEFEF53787EF8 /* SessionDetailView.swift */,
+				AF9835AB88BFBCBC87B809ED /* SessionLibrary.swift */,
+				E3FCBE18B38082E6376E24EF /* SessionListRow.swift */,
 				4C47F322C8BD9CDDA07D7122 /* ThrillAnalyticsApp.swift */,
 			);
 			path = iPhoneApp;
@@ -246,6 +262,7 @@
 			files = (
 				A19A5421D4DF9A84CEB2B29D /* MetricFormatting.swift in Sources */,
 				1F4A04D8C1776BDE950F19B4 /* RecordingSessionStore.swift in Sources */,
+				912B03CF9F9AFF12F1BA7B6B /* RideSessionAnalytics.swift in Sources */,
 				B17A262D41772F16B6376B2C /* TelemetryModels.swift in Sources */,
 				363C60BA3780057ABF8FA520 /* ThrillAnalyticsWatchApp.swift in Sources */,
 				02CC7DB5146F0A465C2199EA /* WatchContentView.swift in Sources */,
@@ -258,6 +275,11 @@
 			files = (
 				D99FD74A8253FCFB09077B8D /* ContentView.swift in Sources */,
 				51D27CC4B801D1400A59D159 /* MetricFormatting.swift in Sources */,
+				9D25E780A2E4D877D2844875 /* RideSessionAnalytics.swift in Sources */,
+				673979A6B491B076C50066F5 /* RouteMapView.swift in Sources */,
+				E83DCFCF16054AF21528161B /* SessionDetailView.swift in Sources */,
+				5D255E8410E24DA7E3FA3920 /* SessionLibrary.swift in Sources */,
+				F50D2BA18078CF3DE0CB55FB /* SessionListRow.swift in Sources */,
 				837680A2D01400D3C81904F2 /* TelemetryModels.swift in Sources */,
 				37B6604D353B7ABFB0AF97A5 /* ThrillAnalyticsApp.swift in Sources */,
 			);
