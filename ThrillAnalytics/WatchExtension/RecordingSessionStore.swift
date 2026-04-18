@@ -102,9 +102,12 @@ final class RecordingSessionStore: NSObject, ObservableObject {
         elapsedSeconds = session.duration
 
         do {
-            let url = try save(session: session)
+            let url = try SessionFileStore.save(session: session)
             lastSavedSessionURL = url
-            statusText = "\(reasonText). Saved \(session.points.count) samples"
+            let didQueuePhoneSync = WatchSessionSyncManager.shared.transferSessionFile(at: url, sessionID: session.id)
+            statusText = didQueuePhoneSync
+                ? "\(reasonText). Saved \(session.points.count) samples and queued phone sync"
+                : "\(reasonText). Saved \(session.points.count) samples"
         } catch {
             statusText = "\(reasonText). Save failed"
         }
@@ -116,7 +119,9 @@ final class RecordingSessionStore: NSObject, ObservableObject {
         elapsedTimer?.invalidate()
         elapsedTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
             guard let self else { return }
-            self.elapsedSeconds = Date().timeIntervalSince(startedAt)
+            Task { @MainActor in
+                self.elapsedSeconds = Date().timeIntervalSince(startedAt)
+            }
         }
         RunLoop.main.add(elapsedTimer!, forMode: .common)
     }
@@ -216,30 +221,6 @@ final class RecordingSessionStore: NSObject, ObservableObject {
             (totalY * totalY) +
             (totalZ * totalZ)
         )
-    }
-
-    private func save(session: RideSession) throws -> URL {
-        let directory = try sessionsDirectoryURL()
-        let url = directory.appendingPathComponent("\(session.id.uuidString).json")
-
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        encoder.dateEncodingStrategy = .millisecondsSince1970
-
-        let data = try encoder.encode(session)
-        try data.write(to: url, options: .atomic)
-        return url
-    }
-
-    private func sessionsDirectoryURL() throws -> URL {
-        let baseURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first ?? FileManager.default.temporaryDirectory
-        let directory = baseURL.appendingPathComponent("Sessions", isDirectory: true)
-
-        if !FileManager.default.fileExists(atPath: directory.path) {
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        }
-
-        return directory
     }
 
     private static func sessionTitle(for date: Date) -> String {

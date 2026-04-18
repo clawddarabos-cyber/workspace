@@ -39,6 +39,9 @@ struct ContentView: View {
         .refreshable {
             library.refresh()
         }
+        .onReceive(NotificationCenter.default.publisher(for: .didImportRideSession)) { _ in
+            library.refresh()
+        }
     }
 }
 
