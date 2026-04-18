@@ -76,6 +76,8 @@ targets:
         CFBundleDisplayName: Thrill Analytics
         NSLocationWhenInUseUsageDescription: Thrill Analytics uses your location to record route, speed, and elevation during a ride.
         NSMotionUsageDescription: Thrill Analytics uses motion sensors to estimate acceleration during a ride.
+        WKBackgroundModes:
+          - self-care
         NSExtension:
           NSExtensionPointIdentifier: com.apple.watchkit
           NSExtensionAttributes:

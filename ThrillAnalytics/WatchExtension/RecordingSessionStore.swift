@@ -2,6 +2,7 @@ import Foundation
 import Combine
 import CoreLocation
 import CoreMotion
+import WatchKit
 
 @MainActor
 final class RecordingSessionStore: NSObject, ObservableObject {
@@ -20,6 +21,8 @@ final class RecordingSessionStore: NSObject, ObservableObject {
     private var activeSession: RideSession?
     private var lastLocation: CLLocation?
     private var latestEstimatedGs: Double?
+    private var runtimeSession: WKExtendedRuntimeSession?
+    private var didStartExtendedRuntime = false
 
     override init() {
         super.init()
@@ -42,7 +45,7 @@ final class RecordingSessionStore: NSObject, ObservableObject {
         )
 
         isRecording = true
-        statusText = "Starting sensors"
+        statusText = "Starting recording"
         elapsedSeconds = 0
         sampleCount = 0
         peakSpeedMetersPerSecond = 0
@@ -50,13 +53,30 @@ final class RecordingSessionStore: NSObject, ObservableObject {
         lastSavedSessionURL = nil
         lastLocation = nil
         latestEstimatedGs = nil
+        didStartExtendedRuntime = false
 
+        startExtendedRuntimeIfPossible()
         startElapsedTimer(from: startedAt)
         beginLocationUpdates()
         beginMotionUpdates()
+
+        if statusText == "Starting recording" {
+            statusText = "Recording, keep app open"
+        }
     }
 
     func stop() {
+        finishRecording(reasonText: "Stopped", invalidateRuntime: true)
+    }
+
+    private func startExtendedRuntimeIfPossible() {
+        let session = WKExtendedRuntimeSession()
+        session.delegate = self
+        runtimeSession = session
+        session.start()
+    }
+
+    private func finishRecording(reasonText: String, invalidateRuntime: Bool) {
         guard isRecording else { return }
 
         isRecording = false
@@ -67,8 +87,14 @@ final class RecordingSessionStore: NSObject, ObservableObject {
         motionManager.stopDeviceMotionUpdates()
         motionManager.stopAccelerometerUpdates()
 
+        if invalidateRuntime {
+            runtimeSession?.invalidate()
+            runtimeSession = nil
+            didStartExtendedRuntime = false
+        }
+
         guard var session = activeSession else {
-            statusText = "Stopped"
+            statusText = reasonText
             return
         }
 
@@ -78,9 +104,9 @@ final class RecordingSessionStore: NSObject, ObservableObject {
         do {
             let url = try save(session: session)
             lastSavedSessionURL = url
-            statusText = "Saved \(session.points.count) samples"
+            statusText = "\(reasonText). Saved \(session.points.count) samples"
         } catch {
-            statusText = "Save failed"
+            statusText = "\(reasonText). Save failed"
         }
 
         activeSession = nil
@@ -99,16 +125,18 @@ final class RecordingSessionStore: NSObject, ObservableObject {
         switch locationManager.authorizationStatus {
         case .authorizedAlways, .authorizedWhenInUse:
             locationManager.startUpdatingLocation()
-            if statusText == "Starting sensors" {
+            if statusText.hasPrefix("Starting") {
                 statusText = motionManager.isDeviceMotionAvailable || motionManager.isAccelerometerAvailable
-                    ? "Recording telemetry"
-                    : "Recording location"
+                    ? "Recording, keep app open"
+                    : "Recording location only"
             }
         case .notDetermined:
             statusText = "Waiting for location access"
             locationManager.requestWhenInUseAuthorization()
         case .denied, .restricted:
-            statusText = "Location access denied"
+            statusText = motionManager.isDeviceMotionAvailable || motionManager.isAccelerometerAvailable
+                ? "Recording motion, location denied"
+                : "Location access denied"
         @unknown default:
             statusText = "Location status unknown"
         }
@@ -142,8 +170,8 @@ final class RecordingSessionStore: NSObject, ObservableObject {
             return
         }
 
-        if statusText == "Starting sensors" {
-            statusText = "Motion sensors unavailable"
+        if statusText.hasPrefix("Starting") {
+            statusText = "Recording location only"
         }
     }
 
@@ -244,7 +272,65 @@ extension RecordingSessionStore: CLLocationManagerDelegate {
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         Task { @MainActor in
             guard self.isRecording else { return }
-            self.statusText = "Location error"
+            self.statusText = "Location error, keep app open"
+        }
+    }
+}
+
+extension RecordingSessionStore: WKExtendedRuntimeSessionDelegate {
+    nonisolated func extendedRuntimeSessionDidStart(_ extendedRuntimeSession: WKExtendedRuntimeSession) {
+        Task { @MainActor in
+            self.didStartExtendedRuntime = true
+            if self.isRecording {
+                self.statusText = "Recording with extended runtime"
+            }
+        }
+    }
+
+    nonisolated func extendedRuntimeSessionWillExpire(_ extendedRuntimeSession: WKExtendedRuntimeSession) {
+        Task { @MainActor in
+            guard self.isRecording else { return }
+            self.statusText = "Runtime ending soon"
+        }
+    }
+
+    nonisolated func extendedRuntimeSession(_ extendedRuntimeSession: WKExtendedRuntimeSession, didInvalidateWith reason: WKExtendedRuntimeSessionInvalidationReason, error: Error?) {
+        Task { @MainActor in
+            self.runtimeSession = nil
+
+            guard self.isRecording else {
+                self.didStartExtendedRuntime = false
+                return
+            }
+
+            if !self.didStartExtendedRuntime {
+                self.statusText = "Recording, keep app open"
+                return
+            }
+
+            self.didStartExtendedRuntime = false
+
+            switch reason {
+            case .none:
+                self.statusText = "Recording ended"
+            case .expired:
+                self.finishRecording(reasonText: "Runtime expired", invalidateRuntime: false)
+            case .resignedFrontmost:
+                self.finishRecording(reasonText: "App left foreground", invalidateRuntime: false)
+            case .suppressedBySystem:
+                self.finishRecording(reasonText: "Suppressed by system", invalidateRuntime: false)
+            case .sessionInProgress:
+                self.statusText = "Runtime already active"
+            case .error:
+                if let error {
+                    self.statusText = "Recording, keep app open"
+                    print("Extended runtime error: \(error.localizedDescription)")
+                } else {
+                    self.statusText = "Recording, keep app open"
+                }
+            @unknown default:
+                self.finishRecording(reasonText: "Runtime ended", invalidateRuntime: false)
+            }
         }
     }
 }
