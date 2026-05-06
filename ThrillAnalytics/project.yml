@@ -81,4 +81,4 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.watchkit
           NSExtensionAttributes:
-            WKAppBundleIdentifier: com.example.thrillanalytics.watchkitapp
+            WKAppBundleIdentifier: com.johndarabos.thrillanalytics.watchkitapp
